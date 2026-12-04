@@ -108,6 +108,15 @@
       font-size: 13px;
       margin-bottom: 16px;
     }
+    .danger-box {
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      color: #7F1D1D;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
     .day-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -137,7 +146,7 @@
     .timeline-row {
       display: flex;
       gap: 16px;
-      padding: 14px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--border-sand);
     }
     .timeline-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -147,6 +156,88 @@
       .timeline-row { flex-direction: column; gap: 4px; }
       .time-col { width: auto; }
     }
+    .meal-box {
+      margin-top: 10px;
+      background: #F4F1E8;
+      border: 1px solid #DFD9C8;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .meal-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .meal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .meal-list-item {
+      background: #FFFFFF;
+      border: 1px solid #E6E1D3;
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .meal-info {
+      flex: 1;
+      min-width: 210px;
+    }
+    .meal-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .meal-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .meal-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .tag-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .tag-main { background: #DDF3E4; color: #164A2B; }
+    .tag-lacto { background: #FCECC9; color: #6B4400; }
+    .tag-booked { background: #1E3D2F; color: #FFFFFF; }
+    .tag-book { background: #FEE2E2; color: #991B1B; }
+    .tag-fallback { background: #E5E7EB; color: #374151; }
+    .gmap-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--forest);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gmap-mini-btn:hover { background: var(--forest-hover); }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -165,10 +256,13 @@
       background: var(--bg-card);
       color: var(--forest);
     }
+    .badge-meal { background: #1E3D2F; color: #FFFFFF; }
+    .badge-snack { background: #F3E8FF; color: #581C87; }
+    .badge-backup { background: #E5E7EB; color: #374151; }
     .badge-vegan { background: #DDF3E4; color: #164A2B; }
     .badge-lacto { background: #FCECC9; color: #6B4400; }
     .badge-book { background: #FEE2E2; color: #991B1B; }
-    .badge-booked { background: #1E3D2F; color: #FFFFFF; }
+    .badge-booked { background: #065F46; color: #FFFFFF; }
     .badge-floor { background: #E0E7FF; color: #1E3A8A; }
     .btn-link {
       display: inline-flex;
@@ -186,6 +280,12 @@
       cursor: pointer;
     }
     .btn-link:hover { background: var(--forest-hover); }
+    .btn-outline {
+      background: var(--bg-cream);
+      color: var(--forest);
+      border: 1px solid var(--forest);
+    }
+    .btn-outline:hover { background: var(--bg-light); }
     .btn-speak { background: #B91C1C; }
     .btn-speak:hover { background: #991B1B; }
     .btn-stop { background: #4B5563; }
@@ -201,11 +301,12 @@
     .filter-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
     .map-container {
       width: 100%;
-      height: 430px;
+      height: 400px;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-sand);
       background: var(--bg-light);
+      margin-top: 10px;
     }
     .map-container iframe {
       width: 100%;
@@ -234,6 +335,11 @@
     }
     .check-item.done .check-box { background: var(--forest); color: #fff; }
     .check-item.done .item-title { text-decoration: line-through; color: var(--text-muted); }
+    .section-divider {
+      margin: 28px 0 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-sand);
+    }
     .jp-box {
       background: #FFFFFF;
       border: 1px solid var(--border-sand);
@@ -362,7 +468,7 @@
     const TABS = [
       { id: 'itinerary', label: '每日行程' },
       { id: 'activities', label: '活動' },
-      { id: 'dining', label: '餐飲與地圖' },
+      { id: 'dining', label: '餐飲總表與地圖' },
       { id: 'shopping', label: '福岡購物' },
       { id: 'jpcard', label: '日文素食溝通' },
       { id: 'transport', label: '交通' },
@@ -375,7 +481,7 @@
         day: 1, date: '12/06 日',
         title: '抵達熊本・領取 JR Pass・水前寺庭園',
         subtitle: '高雄小港 ➔ 熊本機場 4號巴士 ➔ Dormy Inn ➔ 熊本站領票 ➔ 水前寺公園',
-        alert: '※ 原查「豆腐吉祥」位於黑川溫泉區且 17:00 打烊已排除。今晚市區備案：① 鑑真食堂（18:00 打烊，緊鄰防雨頂棚的下通商店街）、② RHC Cafe 熊本店（櫻町商場 1F，20:00 打烊／廚房 19:00）、③ 銀杏釜めし（18:00 營業，需預約，位於上通北方內坪井町）。',
+        alert: '※ 鑑真食堂（下通商店街旁）週日 18:00 即打烊，若 16:30 才到水前寺公園，晚餐建議直接選 18:00 後仍營業的櫻町商場或上通／下通正餐餐廳。今晚順便在超市買好隔天上阿蘇山的隨身午餐點心！',
         hotel: {
           name: 'Dormy Inn Kumamoto Natural Hot Spring',
           address: '熊本縣熊本市中央區辛島町 3-1（Chuo Ward, Karashimacho 3-1）',
@@ -387,33 +493,69 @@
           { time: '09:10–12:25', title: '中華航空 CI198 直飛阿蘇熊本機場 (KMJ)', desc: '機上享用素食餐，預計 13:00 完成入境通關。' },
           { time: '13:10–14:00', title: '4號乘車處搭利木津巴士往櫻町總站', desc: '車程約 45–50 分鐘，車資 ¥1,400（可上車抽整理券付現金或刷感應卡），約 14:00 抵達櫻町巴士總站。' },
           { time: '14:30', title: 'Dormy Inn 寄放行李 / Check-in', desc: '巴士總站步行 2 分鐘即達飯店，先寄放行李輕裝出門。' },
-          { time: '15:10', title: '搭市電 A 系統往「熊本站」綠色窗口', desc: '於飯店旁「西辛島町／辛島町」搭市電往熊本站，至綠色窗口（みどりの窓口）領取北九州 JR Pass，並順便詢問大行李放置規定。' },
+          { time: '15:10', title: '搭市電 A 系統往「熊本站」綠色窗口', desc: '於飯店旁「西辛島町／辛島町」搭市電往熊本站，至綠色窗口（みどりの窓口）領取北九州 JR Pass，並詢問大行李放置規定。' },
           { time: '16:30', title: '搭市電往「水前寺公園」散步', desc: '從熊本站搭市電（經辛島町）前往水前寺成趣園，欣賞桃山式迴遊庭園與迷你富士山。' },
-          { time: '18:00', title: '熊本市區晚餐＆下通商店街巡禮', desc: '選項：RHC Cafe 熊本店（櫻町商場 3-10，廚房 19:00 截止）、銀杏釜めし（18:00 營業需預約）或逛有防雨頂棚的下通商店街（Shimotori）。' },
-          { time: '20:30', title: '返回 Dormy Inn 泡湯休息', desc: '體驗頂樓天然溫泉消除搭機疲勞。' }
+          {
+            time: '18:00',
+            title: '🍽️ 熊本市區正餐晚餐（櫻町／上下通步行圈）',
+            desc: '鑑真食堂 18:00 打烊（旁有防雨頂棚的下通商店街），若 18:00 後用餐請從下列 5 間正餐選擇：',
+            mealHeader: '12/6 (日) 晚間有營業・步行可達正餐推薦（正餐優先，無其他選擇才列備案）',
+            meals: [
+              { name: 'RHC Cafe 熊本店（櫻町商場 1F）', tag: '蛋奶素正餐', tagType: 'lacto', info: '距飯店步行 2 分｜20:00 打烊（廚房 19:00 截止），義大利麵、酪梨沙拉盤與鬆餅。', query: 'RHC カフェ 熊本店' },
+              { name: '銀杏釜めし（銀杏釜飯居酒屋）', tag: '蛋奶素可・需預約', tagType: 'book', info: '上通北方內坪井町（市電通町筋步行 6 分）｜18:00 營業，可客製無肉無魚高湯野菜釜飯。', query: '銀杏釜めし 熊本' },
+              { name: 'トルタコス 墨西哥料理（TORTACOS）', tag: '全素正餐', tagType: 'main', info: '距 Dormy Inn 步行 5 分｜18:00 開門，多款豆類與酪梨蔬食塔可、捲餅正餐。', query: 'メキシコレストラン トルタコス 熊本' },
+              { name: '鑑真食堂（僅限 17:30 前提早抵達）', tag: '全素正餐・18:00打烊', tagType: 'book', info: '下通紅蘭亭 1F（市電花畑町步行 3 分）｜中華素食擔擔麵與炒飯，若提早離開水前寺可吃。', query: '鑑真食堂 熊本' },
+              { name: 'CoCo壹番屋 熊本新市街店', tag: '備案-連鎖素咖哩', tagType: 'fallback', info: '距飯店步行 4 分｜營業至 23:00，備有專屬植物性咖哩菜單（太晚沒店開時的最穩備案）。', query: 'カレーハウス CoCo壱番屋 熊本新市街店' }
+            ]
+          },
+          { time: '20:00', title: '🛒 超市採買明日上阿蘇山的隨身午餐點心', desc: '阿蘇草千里山上無純素正餐，今晚務必在超市或超商買好飯糰、麵包、堅果與熱飲，明天帶上山！' }
         ]
       },
       {
         day: 2, date: '12/07 一',
         title: '阿蘇火山草原・阿蘇 BOY! 觀光列車',
-        subtitle: '九州橫斷特急 ➔ 草千里ヶ浜 ➔ 阿蘇 BOY! ➔ 熊本市區蔬食晚餐',
-        alert: '阿蘇山上氣溫較市區低約 6–8°C 且風大，務必穿著防風保暖外套、毛帽與手套。週一阿蘇部分小店公休，請先確認營業時間。',
+        subtitle: '九州橫斷特急 ➔ 草千里ヶ浜（⚠️務必自備午餐點心上山）➔ 阿蘇 BOY! ➔ 熊本晚餐',
+        dangerAlert: '🚨 【重要飲食提醒｜今日務必自備點心與糧食上山！】草千里休息站 2F 主餐多含肉／魚高湯，無素食正餐；1F Kusasenri Coffee Roastery 與 Douce Nucca 僅賣咖啡、霜淇淋與司康點心（蛋奶素／非正餐）。此外 olmo coppia 週一公休，Mochitoko 與 らんたん 無開車走路到不了。請務必從熊本帶飯糰、麵包與乾糧上山！',
         events: [
-          { time: '07:50', title: '離開飯店前往 JR 熊本站', desc: '08:10 前抵達車站月台候車。' },
+          { time: '07:50', title: '離開飯店前往 JR 熊本站（確認隨身糧食已帶齊）', desc: '08:10 前抵達車站月台候車。' },
           { time: '08:25–09:56', title: '搭乘「九州橫斷特急 1 號」往阿蘇', desc: '使用北九州 JR Pass 搭乘，沿途欣賞山岳風光。' },
           { time: '10:25–10:55', title: '轉乘產交巴士前往草千里', desc: '於阿蘇站前搭乘「阿蘇火口線」上山（車程約 30 分鐘）。' },
-          { time: '11:00–14:45', title: '草千里ヶ浜散策與午餐', desc: '漫步遼闊火山草原；午餐可於草千里休息站 2 樓或預約「olmo coppia」。' },
+          {
+            time: '11:00–14:45',
+            title: '🎒 草千里ヶ浜散策＆山上補給（自備糧食＋熱飲休息）',
+            desc: '漫步遼闊火山草原；山上無正餐，請享用自備飯糰麵包，並可至草千里休息站 1F 咖啡廳喝熱飲取暖：',
+            mealHeader: '12/7 (一) 阿蘇草千里＆阿蘇站周邊現場可用補給（皆非正餐，請務必自備主食）',
+            meals: [
+              { name: '【首選】自備飯糰、麵包、堅果能量棒＋保溫瓶熱飲', tag: '全素最安全・必備', tagType: 'booked', info: '前晚於熊本市區超市採買帶上山，在草千里休息站室內休息區或景觀台享用。', query: '草千里レストハウス' },
+              { name: 'Kusasenri Coffee Roastery（草千里休息站 1F）', tag: '咖啡熱飲・非正餐', tagType: 'lacto', info: '草千里景點旁步行 1 分｜自家烘焙精品手沖咖啡與拿鐵，適合天冷取暖休息（無正餐）。', query: 'Kusasenri Coffee Roastery' },
+              { name: 'Douce Nucca（草千里休息站旁）', tag: '甜點點心・蛋奶素', tagType: 'lacto', info: '草千里休息站旁步行 1 分｜販售現烤司康與甜點（含蛋奶，僅為點心吃不飽）。', query: 'Douce Nucca 阿蘇' },
+              { name: '草千里休息站 2F（ニュー草千里）', tag: '⚠️ 現場確認（多含葷食）', tagType: 'fallback', info: '草千里景點旁｜以赤牛丼、高菜飯（多含肉末或魚高湯）為主，僅能現場確認是否有素白飯／漬物。', query: 'ニュー草千里' },
+              { name: 'JR 阿蘇站前超商／物產館（15:25 下山後墊肚子）', tag: '全素點心補給', tagType: 'fallback', info: '阿蘇站步行 1 分｜等 15:56 阿蘇 BOY! 空檔可買水果、豆漿或飯糰墊肚子。', query: '道の駅 阿蘇' }
+            ]
+          },
           { time: '14:55–15:25', title: '搭乘巴士下山返回阿蘇站', desc: '預留充裕時間轉乘觀光列車。' },
           { time: '15:56–17:08', title: '搭乘特色列車「阿蘇 BOY!」返熊本', desc: '全車指定席觀光列車（需提前一個月劃位）。' },
-          { time: '17:30', title: '熊本市區蔬食晚餐', desc: '選項：中華素食「鑑真食堂」（18:00 打烊請留意時間）、墨西哥料理「トルタコス」或「CoCo壹番屋 蔬食咖哩」。' },
-          { time: '19:00', title: '逛當地超市採買水果零食', desc: '採買熊本產草莓、柑橘與飲品後回飯店休息（可查看地圖超市圖層）。' }
+          {
+            time: '17:20',
+            title: '🍽️ 熊本市區早晚餐（山上沒吃飽，下山立刻吃正餐！）',
+            desc: '17:08 抵達熊本站，搭市電約 10 分鐘回花畑町／辛島町，剛好趕上 18:00 打烊的鑑真食堂或周邊正餐：',
+            mealHeader: '12/7 (一) 晚間熊本市區正餐推薦（當地素食餐廳優先）',
+            meals: [
+              { name: '鑑真食堂（紅蘭亭下通本店 1F）', tag: '全素正餐・需18:00前到', tagType: 'main', info: '市電花畑町步行 3 分（旁有防雨頂棚下通商店街）｜中華素食擔擔麵與定食，18:00 打烊請準時。', query: '鑑真食堂 熊本' },
+              { name: 'RHC Cafe 熊本店（櫻町商場 1F）', tag: '蛋奶素正餐', tagType: 'lacto', info: '櫻町巴士總站旁（距飯店 2 分）｜20:00 打烊（廚房 19:00 截止），義大利麵與沙拉盤。', query: 'RHC カフェ 熊本店' },
+              { name: 'トルタコス 墨西哥料理（TORTACOS）', tag: '全素正餐', tagType: 'main', info: '距 Dormy Inn 步行 5 分｜18:00 開門，蔬食塔可與捲餅正餐（出發前核對週一營業）。', query: 'メキシコレストラン トルタコス 熊本' },
+              { name: '季節の懐石 精進料理 常（Tsune）', tag: '全素高級精進料理', tagType: 'book', info: '上通南坪井町（市電通町筋步行 7 分）｜正統日式精進料理懷石，需提前預約。', query: '季節の懐石 精進料理 常 熊本' },
+              { name: 'CoCo壹番屋 熊本新市街店', tag: '備案-連鎖素咖哩', tagType: 'fallback', info: '距飯店步行 4 分｜營業至 23:00，備有植物性無肉無海鮮咖哩。', query: 'カレーハウス CoCo壱番屋 熊本新市街店' }
+            ]
+          },
+          { time: '19:30', title: '回 Dormy Inn 泡湯＆整理大件行李', desc: '明天一早退房寄放行李去熊本城，下午搭新幹線移動至福岡。' }
         ]
       },
       {
         day: 3, date: '12/08 二',
         title: '熊本城天守閣・新幹線往福岡・Vegan 拉麵晚餐',
-        subtitle: '熊本城 ➔ 城彩苑 ➔ 新幹線 Sakura ➔ 福岡蒙特利酒店 ➔ Vegan Ramen YADOKARI',
-        alert: '今晚 18:30 已成功預訂超人氣「Vegan Ramen YADOKARI 純素拉麵」（該店週三公休，改排週二晚上剛剛好！）。',
+        subtitle: '熊本城 ➔ 城彩苑 ➔ 熊本正餐午餐 ➔ 新幹線 Sakura ➔ Vegan Ramen YADOKARI',
+        alert: '⚠️ 城彩苑「五木屋本舗」與「Hara Donuts」只能當點心（吃不飽），12:00 中午請先吃正餐再搭 14:42 新幹線！晚上 18:30 已訂位福岡「Vegan Ramen YADOKARI」。',
         hotel: {
           name: 'Hotel Monterey Fukuoka',
           address: '福岡縣福岡市中央區渡邊通 3-4-13',
@@ -423,11 +565,35 @@
         events: [
           { time: '09:00', title: 'Dormy Inn 退房並寄放行李', desc: '輕裝前往熊本城園區。' },
           { time: '09:10–11:15', title: '熊本城天守閣參觀', desc: '沿著空中迴廊「特別參觀通路」近距離觀察石垣修復工程並登頂。' },
-          { time: '11:20', title: '櫻之馬場 城彩苑散策', desc: '逛江戶風情商店街，品嚐「五木屋本舗」豆腐與現烤地瓜紅豆點心。' },
-          { time: '11:50', title: '回飯店領取行李並前往熊本站', desc: '於熊本站內或周邊享用午餐。' },
+          { time: '11:20', title: '櫻之馬場 城彩苑散策（點心小憩）', desc: '逛江戶風情商店街，試吃「五木屋本舗」味噌豆腐與地瓜點心（此為點心，非正餐）。' },
+          {
+            time: '12:00',
+            title: '🍽️ 熊本市區正餐午餐（搭 14:42 新幹線前吃飽）',
+            desc: '城彩苑步行至下通／櫻町約 8–10 分鐘，先吃一頓熱騰騰的正餐再回飯店拿行李：',
+            mealHeader: '12/8 (二) 熊本市區中午有營業・步行可達正餐（排除點心店）',
+            meals: [
+              { name: '鑑真食堂（紅蘭亭下通本店 1F）', tag: '全素正餐・首選', tagType: 'main', info: '距城彩苑步行 9 分（旁有防雨頂棚下通商店街）｜中華素食擔擔麵、炒飯與定食，中午營業。', query: '鑑真食堂 熊本' },
+              { name: 'RHC Cafe 熊本店（櫻町商場 1F）', tag: '蛋奶素正餐', tagType: 'lacto', info: '距城彩苑步行 8 分（就在 Dormy Inn 旁）｜吃完直接回飯店拿行李超順路。', query: 'RHC カフェ 熊本店' },
+              { name: '季節の懐石 精進料理 常（Tsune）', tag: '全素高級精進料理', tagType: 'book', info: '上通南坪井町（距城彩苑步行 12 分）｜11:30 營業，正統日式精進料理（需預約）。', query: '季節の懐石 精進料理 常 熊本' },
+              { name: 'Indian Diner 熊本大江', tag: '備案-印度素咖哩', tagType: 'fallback', info: '11:30 開門｜提供純素與蛋奶素印度蔬菜咖哩及烤餅（需搭市電）。', query: 'インド食堂 熊本大江' },
+              { name: 'CoCo壹番屋 熊本新市街店 / 熊本站店', tag: '備案-連鎖素咖哩', tagType: 'fallback', info: '下通新市街或 JR 熊本站周邊｜有植物性咖哩菜單，出餐快不耽誤新幹線。', query: 'カレーハウス CoCo壱番屋 熊本新市街店' }
+            ]
+          },
           { time: '14:42–15:21', title: '搭乘九州新幹線 Sakura 758 往博多', desc: '僅需 39 分鐘即達福岡博多站。' },
           { time: '16:00', title: 'Hotel Monterey Fukuoka 入住', desc: '辦理入住手續，稍作整頓休息。' },
-          { time: '18:30', title: '已訂位晚餐：Vegan Ramen YADOKARI', desc: '前往平尾區（福岡市中央區平尾 3-22-3 2F）品嚐評分 5.0 滿分的 100% 純素拉麵。' },
+          {
+            time: '18:30',
+            title: '🍽️ 已訂位晚餐：Vegan Ramen YADOKARI（＋同區備案）',
+            desc: '弟弟已訂好 18:30 平尾區純素拉麵（週三公休，排今晚剛剛好！）；以下同步列出平尾／藥院步行圈餐廳：',
+            mealHeader: '12/8 (二) 晚間福岡平尾・藥院區正餐（首選已訂位）',
+            meals: [
+              { name: 'Vegan Ramen YADOKARI（平尾）', tag: '✅ 已訂位 18:30・全素正餐', tagType: 'booked', info: '平尾 3-22-3 2F（藥院站步行約 10 分）｜評分 5.0 滿分 100% 純素拉麵。', query: 'Vegan Ramen YADOKARI 福岡' },
+              { name: 'Rota Cafe Fukuoka（平尾・藥院）', tag: '全素正餐', tagType: 'main', info: '距 YADOKARI 步行 6 分｜100% 純素植物性定食盤餐與無麩質甜點。', query: 'Rota Cafe Fukuoka' },
+              { name: 'ほく菜 Hokusai 春吉本店', tag: '全素／蛋奶素居酒屋', tagType: 'main', info: '距蒙特利飯店步行 7 分｜備有兩頁英文純素菜單，熱炒與鍋物正餐豐富。', query: 'ほく菜 Hokusai 春吉本店' },
+              { name: 'Plant-based cafe NICE（警固）', tag: '全素正餐', tagType: 'main', info: '警固 3-13-35｜評分 4.8，提供純素義大利麵與植物性定食盤餐。', query: 'Plant-based cafe NICE 福岡' },
+              { name: 'and S organic | Fukuoka（藥院）', tag: '全素正餐', tagType: 'main', info: '藥院 3-3-5｜無添加有機蔬食料理與暖胃定食。', query: 'and S organic Fukuoka' }
+            ]
+          },
           { time: '20:00', title: '逛當地超市＆回飯店浴場泡湯', desc: '餐後順逛超市採買水果飲品，回蒙特利飯店泡湯休息。' }
         ]
       },
@@ -435,17 +601,40 @@
         day: 4, date: '12/09 三',
         title: '門司港懷舊建築・聯絡船往下關・關門海底隧道',
         subtitle: 'Sonic 特急 ➔ 門司港搭船先到下關 ➔ 關門海峽人行隧道 ➔ 門司港燒咖哩',
-        alert: '北九州 JR Pass 博多～小倉區間僅能搭乘「JR 在來線特急 Sonic」，不可搭乘山陽新幹線。依爸爸規劃採順向環線：先搭船去下關逛唐戶市場，再走海底隧道回門司港！',
+        alert: '⚠️ 下關唐戶市場周邊素食店極少，「komeko88 米貝果」與「Kaganemochi 和菓子」只是點心，不是正餐！建議在唐戶市場旁的「Fruits factory KUJILA」吃手工披薩正餐，或 13:50 走海底隧道回到門司港後吃正餐。',
         events: [
           { time: '08:02 / 08:20', title: '博多搭 JR 特急 Sonic 往小倉', desc: '可搭 Sonic 5 號（08:02→08:56）或 Sonic 7 號（08:20→09:14）抵達小倉站。' },
           { time: '09:30–09:50', title: '小倉轉乘普通車抵達「門司港站」', desc: '車程約 15 分鐘；出站後步行 3 分鐘至「門司港棧橋」。' },
           { time: '10:20', title: '搭關門聯絡船橫渡海峽先到「下關」', desc: '每 20 分鐘一班船，船程 5 分鐘直達下關唐戶棧橋（Kammon Wharf），船上可遠眺關門大橋。' },
-          { time: '10:30–12:15', title: '下關唐戶市場周邊散步＆素食午餐', desc: '逛唐戶市場與 Kammon Wharf，午餐可選「Fruits factory KUJILA」蛋奶素披薩、「komeko88」米貝果或和菓子「Kaganemochi」。' },
-          { time: '12:15–13:00', title: '沿海岸步行至關門海峽人行隧道', desc: '步行約 30 分鐘，沿途經過春帆樓、日清講和紀念館、赤間神宮與關門廣場。' },
-          { time: '13:00–13:50', title: '穿越 780m 海底隧道步行回門司港', desc: '走海底人行隧道約 10–15 分鐘跨越縣界，出隧道後沿門司港側步行約 30 分鐘回到門司港懷舊區。' },
-          { time: '14:00–15:45', title: '門司港懷舊區、鐵道紀念館＆燒咖哩', desc: '品嚐門司港名物素食燒咖哩（Mojikoi 或 Indian Masala Curry），參觀九州鐵道紀念館並喝咖啡小憩。' },
+          {
+            time: '11:30–14:30',
+            title: '🍽️ 下關唐戶市場＆走海底隧道回門司港正餐午餐',
+            desc: '下關端只有披薩店算正餐（米貝果與和菓子是點心）；以下按「正餐優先 ➔ 咖哩／點心補齊 5 間」排列，下關與門司港皆步行可達：',
+            mealHeader: '12/9 (三) 下關唐戶＆門司港步行圈午餐（正餐優先，咖哩／點心殿後）',
+            meals: [
+              { name: 'Fruits factory KUJILA（下關唐戶市場旁）', tag: '蛋奶素正餐・披薩', tagType: 'lacto', info: '下關唐戶棧橋步行 2 分｜11:30 開門，提供現烤蛋奶素手工披薩正餐（下關唯一能吃飽的素食正餐）。', query: 'Fruits factory KUJILA 下関' },
+              { name: 'Mojikoi 門司港燒咖哩（もじこい）', tag: '門司港特色・蛋奶素咖哩', tagType: 'lacto', info: '門司港海峽廣場西館 1F｜11:00 開門，走隧道回門司港後吃在地名物「蔬菜起司燒咖哩」。', query: 'もじこい 門司港' },
+              { name: 'Indian Masala Curry 門司港', tag: '備案-全素印度咖哩', tagType: 'fallback', info: '門司港海峽廣場東館 1F｜10:00 開門，評分 4.9，純素者最穩定的正餐與烤餅選擇。', query: 'インド料理 マサラカレー 門司港' },
+              { name: 'スパイシーカレー SEWA（門司）', tag: '備案-全素印度咖哩', tagType: 'fallback', info: '門司區東新町（門司港搭電車 1 站）｜11:00 開門，道地鷹嘴豆與時蔬純素咖哩。', query: 'スパイシーカレーSEWA 門司' },
+              { name: 'komeko88 米貝果專賣（下關）', tag: '點心備案-非正餐', tagType: 'fallback', info: '下關唐戶步行 5 分｜11:00 開門，無麩質米粉貝果（僅適合當路上墊肚子點心，吃不飽）。', query: 'komeko88 下関' }
+            ]
+          },
+          { time: '12:15–13:50', title: '沿海岸步行經過赤間神宮 ➔ 穿越海底隧道回門司港', desc: '下關側步行約 30 分鐘（經春帆樓、赤間神宮）至隧道入口，走 780m 海底隧道約 15 分鐘，出隧道再走 30 分鐘回門司港懷舊區。' },
+          { time: '14:00–15:45', title: '門司港懷舊區＆九州鐵道紀念館散步', desc: '參觀木造門司港站舍、藍翼吊橋與鐵道紀念館。' },
           { time: '16:05–17:30', title: '搭普通車至小倉轉 Sonic 特急返博多', desc: '小倉發車班次參考：16:05（Sonic 38 號）、16:40（Sonic 40 號，17:30 抵博多）、17:05（Sonic 42 號）。' },
-          { time: '18:30', title: '回飯店休息＆19:00 福岡市區晚餐', desc: '先回蒙特利飯店稍作休息，19:00 前往「BUGORO ALL VEGAN」全素拉麵或「ほく菜」素食居酒屋。' }
+          {
+            time: '19:00',
+            title: '🍽️ 福岡市區正餐晚餐（回飯店休息後出發）',
+            desc: '蒙特利飯店位於渡邊通／春吉／天神步行圈，今晚 5 間非連鎖正餐推薦：',
+            mealHeader: '12/9 (三) 晚間福岡市區有營業・步行圈正餐（5 間全為正統餐廳）',
+            meals: [
+              { name: 'BUGORO ALL VEGAN（博多住吉）', tag: '全素正餐・拉麵', tagType: 'main', info: '距蒙特利飯店步行約 12 分｜18:00 開門，評分 4.9 博多濃郁純素拉麵與擔擔麵。', query: 'BUGORO ALL VEGAN 福岡' },
+              { name: 'ほく菜 Hokusai 春吉本店', tag: '全素／蛋奶素居酒屋', tagType: 'main', info: '距蒙特利飯店步行 7 分｜營業至 23:00，備有兩頁英文純素菜單，熱炒鍋物豐富。', query: 'ほく菜 Hokusai 春吉本店' },
+              { name: 'Sonu Sonu 天神', tag: '全素正餐', tagType: 'main', info: '天神 3-6-29（距飯店步行約 15 分或地鐵 1 站）｜全素塔可飯、豆腐排漢堡與披薩。', query: 'Sonu Sonu 福岡' },
+              { name: 'Rota Cafe Fukuoka（平尾）', tag: '全素正餐', tagType: 'main', info: '平尾 1-3-25（距飯店步行約 14 分）｜100% 純素植物性定食盤餐（出發前核對打烊時間）。', query: 'Rota Cafe Fukuoka' },
+              { name: 'L\'Antica Pizzeria da Michele 福岡（大名）', tag: '蛋奶素正餐・拿坡里披薩', tagType: 'lacto', info: '大名 1-4-18（距飯店步行約 15 分）｜營業至 22:00，正統窯烤瑪格麗特／時蔬披薩。', query: 'アンティーカ・ピッツェリア・ダ・ミケーレ 福岡' }
+            ]
+          }
         ]
       },
       {
@@ -457,22 +646,58 @@
           { time: '08:50', title: '抵達西鐵福岡（天神）站購票', desc: '購買「太宰府・柳川觀光套票」（含電車與柳川遊船券）。' },
           { time: '09:30', title: '搭乘西鐵特急列車前往柳川', desc: '車程約 50 分鐘，抵達後轉乘免費接駁車至乘船處。' },
           { time: '10:40–11:40', title: '體驗冬季限定「柳川暖爐舟」', desc: '將雙腳伸入船艙內的炭火暖桌，聽船夫吟唱民謠穿梭水鄉。' },
-          { time: '12:00', title: '柳川蔬食午餐：Django Café', desc: '需提前預約並註明蛋奶素料理（備案：印度料理 SHIVA SHAKTI）。' },
+          {
+            time: '12:00',
+            title: '🍽️ 柳川正餐午餐（搭電車往太宰府前）',
+            desc: '柳川當地素食餐廳較少，以下列出 5 間柳川站／遊船下船處步行可達的午餐選擇（正餐優先，咖哩殿後）：',
+            mealHeader: '12/10 (四) 柳川中午有營業正餐（正餐餐廳優先 ➔ 印度咖哩備案）',
+            meals: [
+              { name: 'Django Cafe 柳川', tag: '蛋奶素正餐・需預約', tagType: 'book', info: '西鐵柳川站步行 4 分｜11:30 開門，老闆可依需求客製蔬食創意正餐（1位純素可備註）。', query: 'Django Cafe 柳川' },
+              { name: 'GROTTO グロット（柳川）', tag: '蛋奶素正餐・需確認午間', tagType: 'book', info: '柳川沖端下船處附近｜老闆可協助客製素食義大利麵／餐點（出發前確認週四中午是否營業）。', query: 'GROTTO 柳川' },
+              { name: '柳川鄉土料理店（點素食蒸籠飯／野菜烏龍麵）', tag: '備案-現場客製正餐', tagType: 'fallback', info: '沖端遊船下船處步行 2 分｜若無訂位，可請當地食堂做不含鰻魚與魚高湯的野菜丼或烏龍麵。', query: '柳川 沖端 食事処' },
+              { name: 'SHIVA SHAKTI 柳川', tag: '備案-全素印度咖哩', tagType: 'fallback', info: '三橋町藤吉（柳川站步行約 10 分）｜11:00 開門，評分 4.8，免預約全素印度蔬菜咖哩。', query: 'SHIVA SHAKTI 柳川' },
+              { name: 'Indian Curry Restaurant Namaste 柳川', tag: '備案-全素印度咖哩', tagType: 'fallback', info: '上宮永町｜11:00 開門，提供多款純素蔬菜咖哩與烤餅。', query: 'インドカレーレストラン ナマステ 柳川' }
+            ]
+          },
           { time: '13:30', title: '搭西鐵電車轉往太宰府天滿宮', desc: '柳川搭特急至「西鐵二日市站」（約 35 分），轉乘太宰府線 5 分鐘即達。' },
-          { time: '14:20', title: '太宰府天滿宮參拜＆現烤梅枝餅', desc: '走過太鼓橋參拜學問之神，品嚐「かのや」現烤紅豆梅枝餅（純素可食）。' },
-          { time: '17:15', title: '晚餐：Rota Cafe 純素盤餐', desc: '出發前請確認週四晚餐打烊時間（備案：Sonu Sonu 或 ほく菜）。' },
-          { time: '18:15', title: '天神商圈香氛與美妝採購', desc: '岩田屋本館 1F 買 SHIRO、SOLARIA PLAZA B1F 買 @aroma、mina 天神 4F Loft 買髮品。' }
+          { time: '14:20', title: '太宰府天滿宮參拜＆梅枝餅（午後點心）', desc: '走過太鼓橋參拜學問之神，品嚐「かのや」現烤紅豆梅枝餅（純素可食，點心非正餐）。' },
+          {
+            time: '17:15',
+            title: '🍽️ 福岡天神・藥院・春吉區正餐晚餐',
+            desc: '從太宰府搭西鐵返回「西鐵福岡（天神）站」，以下 5 間全是步行可達的獨立正餐餐廳（非連鎖）：',
+            mealHeader: '12/10 (四) 晚間天神・藥院・春吉步行圈正餐（5 間全為獨立餐廳）',
+            meals: [
+              { name: 'Rota Cafe Fukuoka（平尾・藥院）', tag: '全素正餐・首選', tagType: 'main', info: '西鐵藥院站步行 5 分｜100% 純素植物性定食盤餐與甜點（出發前核對週四打烊時間）。', query: 'Rota Cafe Fukuoka' },
+              { name: 'Sonu Sonu 天神', tag: '全素正餐', tagType: 'main', info: '西鐵福岡（天神）站步行 6 分｜全素塔可飯、豆腐排漢堡與植物性披薩。', query: 'Sonu Sonu 福岡' },
+              { name: 'ほく菜 Hokusai 春吉本店', tag: '全素／蛋奶素居酒屋', tagType: 'main', info: '天神南站步行 5 分（距飯店 7 分）｜營業至 23:00，備有兩頁英文純素菜單。', query: 'ほく菜 Hokusai 春吉本店' },
+              { name: 'BUGORO ALL VEGAN（博多住吉）', tag: '全素正餐・拉麵', tagType: 'main', info: '距飯店步行約 12 分｜18:00 開門，濃郁純素拉麵與擔擔麵。', query: 'BUGORO ALL VEGAN 福岡' },
+              { name: '梅の花 天神店（豆腐懷石料理）', tag: '全素／蛋奶素懷石・建議預約', tagType: 'book', info: '天神 1-15-6 1F（天神站步行 3 分）｜知名豆腐與湯葉料理餐廳，預約時可要求全素懷石套餐。', query: '梅の花 天神店' }
+            ]
+          },
+          { time: '18:30', title: '天神商圈香氛與美妝採購', desc: '岩田屋本館 1F 買 SHIRO、SOLARIA PLAZA B1F 買 @aroma、mina 天神 4F Loft 買髮品。' }
         ]
       },
       {
         day: 6, date: '12/11 五',
         title: '櫛田神社祈福・大濠公園湖畔・滿載返台',
-        subtitle: '櫛田神社 ➔ 大濠公園湖畔茶屋 ➔ 天神最後補貨 ➔ 福岡機場 IT271',
+        subtitle: '櫛田神社 ➔ 大濠公園茶屋點心 ➔ 天神採購＆正餐午餐 ➔ 福岡機場 IT271',
         alert: '回程搭乘台灣虎航 IT271（19:55 起飛），建議 16:00 前抵達福岡機場國際線辦理報到。',
         events: [
           { time: '08:30', title: '博多總鎮守「櫛田神社」參拜', desc: '欣賞全年展示的巨大豪華「飾り山笠」花車與千年銀杏樹。' },
-          { time: '09:35', title: '大濠公園湖畔散步＆茶屋小憩', desc: '沿湖畔步道漫步，於「大濠テラス」或「&LOCALS」品嚐八女茶與和菓子。' },
-          { time: '11:15–14:15', title: '天神大採購＆Mimi 大阪燒午餐', desc: '把握最後 3 小時補齊採購清單；午餐選「味美 Mimi」蔬菜大阪燒或「Chabuya」素食咖哩。' },
+          { time: '09:35', title: '大濠公園湖畔散步＆茶屋早茶點心', desc: '沿湖畔步道漫步，於「大濠テラス」或「&LOCALS」喝八女茶配和菓子（此為早茶點心，非正餐）。' },
+          {
+            time: '11:30–14:15',
+            title: '🍽️ 大濠公園／天神正餐午餐＆最後採購',
+            desc: '散步完先吃一頓飽足的正餐再採購（以下 5 間皆為正餐餐廳，依「獨立正餐優先 ➔ 日式咖哩殿後」排列）：',
+            mealHeader: '12/11 (五) 大濠公園・赤坂・天神步行圈中午正餐推薦',
+            meals: [
+              { name: '味美 Mimi 大阪燒（草香江・大濠公園旁）', tag: '蛋奶素正餐・首選', tagType: 'lacto', info: '大濠公園步行 5 分｜10:30 開門，可做無肉無海鮮的蔬菜大阪燒與炒麵（純素可去蛋）。', query: '味美 みみ 福岡' },
+              { name: 'べじさら食堂（Vegesarah・赤坂）', tag: '全素正餐・定食', tagType: 'main', info: '大濠公園與天神之間（赤坂 3-1-2）｜12:00 開門，九州有機蔬菜自然派定食正餐。', query: 'べじさら食堂 福岡' },
+              { name: 'Sonu Sonu 天神', tag: '全素正餐', tagType: 'main', info: '天神 3-6-29（逛街正中心）｜11:00 開門，全素塔可飯、豆腐排漢堡與披薩。', query: 'Sonu Sonu 福岡' },
+              { name: 'Plant-based cafe NICE（警固）', tag: '全素正餐', tagType: 'main', info: '警固 3-13-35（距天神步行 8 分）｜11:30 開門，純素義大利麵與定食盤餐。', query: 'Plant-based cafe NICE 福岡' },
+              { name: 'Chabuya Curry 天神店（Solaria Stage 2F）', tag: '備案-全素日式咖哩', tagType: 'fallback', info: '天神站正上方 2F｜11:00 開門，全植物性無動物成分香料咖哩，買完東西上樓就能吃。', query: 'ちゃぶや咖喱魚 ソラリアステージ店' }
+            ]
+          },
           { time: '15:15', title: '返回蒙特利飯店領取寄放行李', desc: '檢查護照、退稅單與戰利品。' },
           { time: '15:30', title: '前往福岡機場國際線航廈', desc: '建議從飯店門口直接搭乘計程車前往機場（約 15–20 分鐘，5 人分攤最省力）。' },
           { time: '16:00', title: '辦理登機託運＆免稅店最後衝刺', desc: '完成行李託運，通關後採買機場伴手禮。' },
@@ -509,40 +734,49 @@
     ];
 
     const DINING_DATA = [
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: 'RHC Cafe 熊本店 (Ron Herman Cafe)', type: '蛋奶素可', booking: '', dayNote: '櫻町巴士總站旁（1F）！20:00 打烊（廚房 19:00 最後點餐）', price: '¥1,500–2,500', note: '加州風質感咖啡廳，提供酪梨沙拉盤、蔬菜義大利麵與鬆餅甜點，距 Dormy Inn 步行 2 分鐘。', address: '熊本市中央區桜町 3-10（SAKURA MACHI 1F）' },
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: '銀杏釜めし（銀杏釜飯居酒屋）', type: '蛋奶素可', booking: '需提前預約', dayNote: '⚠️ 18:00 營業，現代居酒屋需提前預約（位於上通北方・觀音坂一帶）', price: '¥2,500–4,000', note: '招牌現炊日式釜飯與時蔬料理，點餐時可請店家製作無肉無魚高湯的野菜釜飯。', address: '熊本市中央區內坪井町 3-18' },
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: '鑑真食堂 (Ganjin Shokudo)', type: '全素可', booking: '', dayNote: '⚠️ 18:00 即打烊！緊鄰防雨頂棚下通商店街（三年坂通／武藏小路上方）', price: '¥1,000–2,000', note: '位於紅蘭亭下通本店 1F，提供中華風素食擔擔麵與定食，適合早點吃晚餐或 Day 2 傍晚前往。', address: '熊本市中央區安政町 5-26 紅蘭亭 1F' },
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: 'トルタコス 墨西哥料理', type: '全素可', booking: '建議預約', dayNote: '僅晚餐營業（18:00 開門）；週一偶有不定休請先確認', price: '¥1,000–5,000', note: '提供多樣豆類與酪梨蔬食塔可、捲餅，距 Dormy Inn 步行可達。', address: '熊本市中央區練兵町 73' },
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: 'CoCo壹番屋 熊本新市街店', type: '全素可', booking: '', dayNote: '每日營業至 23:00（不怕公休，下通商店街旁）', price: '¥1,000–2,000', note: '備有專屬「植物性（ベジタリアン）咖哩醬」菜單，無肉類與海鮮成分。', address: '熊本市中央區新市街 9-5' },
-      { area: '熊本市區', day: 'Day 1–2 (日一)', name: 'Indian Diner 熊本大江', type: '全素可', booking: '', dayNote: '11:30 開門，距水前寺成趣園車程約 5 分鐘', price: '¥1,000–2,000', note: '評分 4.5，提供多種純素與蛋奶素印度蔬菜咖哩及烤餅。', address: '熊本市中央區大江 5-11-12' },
-      { area: '熊本市區', day: 'Day 3 (二)', name: '五木屋本舗 熊本城店', type: '甜點茶飲', booking: '', dayNote: '週二正常營業（09:00起）', price: '¥1–1,000', note: '位於城彩苑內，招牌味噌漬豆腐，順遊必買試吃。', address: '熊本市中央區二の丸 1-1-2 城彩苑' },
-      { area: '熊本市區', day: 'Day 3 (二)', name: 'Hara Donuts 熊本店', type: '甜點茶飲', booking: '', dayNote: '週二正常營業（11:00起）', price: '¥1–1,000', note: '上通商店街豆漿與豆渣健康甜甜圈。', address: '熊本市中央區上通町 4-18' },
+      // 熊本市區
+      { area: '熊本市區', day: 'Day 1–3 (日一二)', mealKind: '正餐', priority: '當地推薦', name: '鑑真食堂 (Ganjin Shokudo)', type: '全素可', booking: '', dayNote: '⚠️ 18:00 即打烊！緊鄰下通商店街（適合 Day 2 傍晚或 Day 3 中午吃正餐）', price: '¥1,000–2,000', note: '位於紅蘭亭下通本店 1F，提供中華風素食擔擔麵、炒飯與定食，飽足感十足。', address: '熊本市中央區安政町 5-26 紅蘭亭 1F' },
+      { area: '熊本市區', day: 'Day 1–3 (日一二)', mealKind: '正餐', priority: '當地推薦', name: 'RHC Cafe 熊本店 (Ron Herman Cafe)', type: '蛋奶素可', booking: '', dayNote: '櫻町巴士總站旁（1F）！20:00 打烊（廚房 19:00 最後點餐）', price: '¥1,500–2,500', note: '加州風質感餐廳，提供酪梨沙拉盤、蔬菜義大利麵與鬆餅，距 Dormy Inn 步行 2 分鐘。', address: '熊本市中央區桜町 3-10（SAKURA MACHI 1F）' },
+      { area: '熊本市區', day: 'Day 1–2 (日一)', mealKind: '正餐', priority: '當地推薦', name: '銀杏釜めし（銀杏釜飯居酒屋）', type: '蛋奶素可', booking: '需提前預約', dayNote: '⚠️ 18:00 營業，現代居酒屋需提前預約（位於上通北方・觀音坂一帶）', price: '¥2,500–4,000', note: '招牌現炊日式釜飯與時蔬料理，點餐時可請店家製作無肉無魚高湯的野菜釜飯。', address: '熊本市中央區內坪井町 3-18' },
+      { area: '熊本市區', day: 'Day 1–2 (日一)', mealKind: '正餐', priority: '當地推薦', name: 'トルタコス 墨西哥料理', type: '全素可', booking: '建議預約', dayNote: '僅晚餐營業（18:00 開門）；週一偶有不定休請先確認', price: '¥1,000–5,000', note: '提供多樣豆類與酪梨蔬食塔可、捲餅，距 Dormy Inn 步行可達。', address: '熊本市中央區練兵町 73' },
+      { area: '熊本市區', day: 'Day 2–3 (一二)', mealKind: '正餐', priority: '當地推薦', name: '季節の懐石 精進料理 常 (Tsune)', type: '全素可', booking: '需提前預約', dayNote: '11:30 營業（午間與晚間皆可預約），正統日式精進料理懷石', price: '¥10,000+', note: '上通南坪井町高級素食懷石料理，無任何動物成分。', address: '熊本市中央區南坪井町 6-4' },
+      { area: '熊本市區', day: 'Day 1–3 (日一二)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'Indian Diner 熊本大江', type: '全素可', booking: '', dayNote: '備案餐廳（11:30 開門，距水前寺成趣園車程約 5 分鐘）', price: '¥1,000–2,000', note: '評分 4.5，提供多種純素與蛋奶素印度蔬菜咖哩及烤餅。', address: '熊本市中央區大江 5-11-12' },
+      { area: '熊本市區', day: 'Day 1–3 (日一二)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'CoCo壹番屋 熊本新市街店', type: '全素可', booking: '', dayNote: '晚間備案（每日營業至 23:00，下通商店街旁，太晚沒店開時首選）', price: '¥1,000–2,000', note: '備有專屬「植物性（ベジタリアン）咖哩醬」菜單，無肉類與海鮮成分。', address: '熊本市中央區新市街 9-5' },
+      { area: '熊本市區', day: 'Day 3 (二)', mealKind: '點心／茶屋', priority: '當地推薦', name: '五木屋本舗 熊本城店', type: '甜點茶飲', booking: '', dayNote: '🍪 僅為小吃點心（非正餐）！週二 09:00 起營業，吃完記得另外安排午餐', price: '¥1–1,000', note: '位於城彩苑內，招牌味噌漬豆腐（山うにとうふ），順遊試吃買伴手禮。', address: '熊本市中央區二の丸 1-1-2 城彩苑' },
+      { area: '熊本市區', day: 'Day 3 (二)', mealKind: '點心／茶屋', priority: '當地推薦', name: 'Hara Donuts 熊本店', type: '甜點茶飲', booking: '', dayNote: '🍪 僅為甜甜圈點心（非正餐）！週二 11:00 起營業', price: '¥1–1,000', note: '上通商店街豆漿與豆渣健康甜甜圈，適合當散步點心。', address: '熊本市中央區上通町 4-18' },
 
-      { area: '阿蘇區域', day: 'Day 2 (一)', name: '草千里休息站 2F 餐廳', type: '全素可', booking: '', dayNote: '草千里景點旁，無需另搭車；冬季部分櫃位提早打烊', price: '¥1,000–2,000', note: '草千里景觀第一排，二樓餐廳備有素食餐點選項。', address: '熊本縣阿蘇市草千里ヶ浜' },
-      { area: '阿蘇區域', day: 'Day 2 (一)', name: 'olmo coppia', type: '蛋奶素可', booking: '需提前預約', dayNote: '⚠️ 務必提前訂位並確認 12/7(一) 是否公休（部分鄉間店週一休）', price: '¥1,000–2,000', note: '阿蘇古民家有機野菜料理（11:30 開門），需事先告知 Vegetarian。', address: '熊本縣阿蘇市蔵原 627-1' },
-      { area: '阿蘇區域', day: 'Day 2 (一)', name: 'Mochitoko (もちとこ)', type: '蛋奶素可', booking: '建議預約', dayNote: '⚠️ 11:30 開門，出發前請核對週一營業狀態', price: '¥1,000–2,000', note: '99% 蛋奶素友善咖啡廳，主打阿蘇在地米食與手作甜點。', address: '熊本縣阿蘇市西町 885' },
-      { area: '阿蘇區域', day: 'Day 2 (一)', name: '黒猫のいる隠れ家 らんたん', type: '全素可', booking: '建議預約', dayNote: '位於宮地站方向（離草千里較遠，搭大眾運輸需留意班次）', price: '¥1,000–2,000', note: '評分 5.0 滿分，純素者極力推薦的阿蘇隱藏版小店。', address: '熊本縣阿蘇市一の宮町坂梨' },
+      // 阿蘇區域（已標註現況限制）
+      { area: '阿蘇區域', day: 'Day 2 (一)', mealKind: '點心／茶屋', priority: '當地推薦', name: 'Kusasenri Coffee Roastery（草千里休息站 1F）', type: '甜點茶飲', booking: '', dayNote: '🍪 僅售咖啡飲品（非正餐）！草千里景點旁，天冷喝熱飲休息首選，主食請自備上山', price: '¥500–1,000', note: '阿蘇草千里精品手沖咖啡與拿鐵。', address: '熊本縣阿蘇市草千里ヶ浜' },
+      { area: '阿蘇區域', day: 'Day 2 (一)', mealKind: '點心／茶屋', priority: '當地推薦', name: 'Douce Nucca（草千里休息站旁）', type: '甜點茶飲', booking: '', dayNote: '🍪 僅售司康／甜品點心（非正餐，含蛋奶）！草千里景點旁', price: '¥500–1,000', note: '阿蘇景觀甜點小店，適合配茶享用。', address: '熊本縣阿蘇市草千里ヶ浜' },
+      { area: '阿蘇區域', day: 'Day 2 (一)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'olmo coppia（⚠️ 12/7 週一公休）', type: '蛋奶素可', booking: '週一公休', dayNote: '❌ 週一公休！此次 Day 2 為週一無法前往，僅作資料保留', price: '¥1,000–2,000', note: '阿蘇古民家有機野菜料理（週一休）。', address: '熊本縣阿蘇市蔵原 627-1' },
+      { area: '阿蘇區域', day: 'Day 2 (一)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'Mochitoko / らんたん（⚠️ 需開車，無車到不了）', type: '蛋奶素可', booking: '需自駕', dayNote: '❌ 離草千里太遠且無直達公車，未開車無法抵達', price: '¥1,000–2,000', note: '位於阿蘇市區／宮地方向，無自駕不建議排入。', address: '熊本縣阿蘇市西町 / 一の宮町' },
 
-      { area: '門司港・下關', day: 'Day 4 (三)', name: 'Fruits factory KUJILA (Bear Fruits)', type: '蛋奶素可', booking: '', dayNote: '11:30 開門，下關唐戶市場旁（先搭船到下關的順路午餐首選）', price: '¥1–1,000', note: '提供蛋奶素可食的手工披薩與新鮮水果甜點。', address: '山口縣下關市唐戶町 4-1 カラトピア 1F' },
-      { area: '門司港・下關', day: 'Day 4 (三)', name: 'komeko88 米貝果專賣', type: '全素可', booking: '', dayNote: '11:00 開門，下關唐戶區域步行可達', price: '¥1–1,000', note: '下關國產米粉製作無麩質健康貝果小店，適合外帶點心。', address: '山口縣下關市南部町 2-6' },
-      { area: '門司港・下關', day: 'Day 4 (三)', name: 'Indian Masala Curry 門司港', type: '全素可', booking: '', dayNote: '10:00 開門，位於海峽廣場東館 1F（走隧道回門司港後下午茶/正餐）', price: '¥1,000–2,000', note: '評分 4.9，提供純素印度蔬菜咖哩與烤餅。', address: '北九州市門司區港町 4-1 海峽廣場東館 1F' },
-      { area: '門司港・下關', day: 'Day 4 (三)', name: 'Mojikoi 門司港燒咖哩', type: '蛋奶素可', booking: '', dayNote: '11:00 開門，位於海峽廣場西館 1F', price: '¥2,000–3,000', note: '提供門司港名物「素食蔬菜燒咖哩」（含起司蛋奶）。', address: '北九州市門司區港町 5-1 海峽廣場西館 1F' },
+      // 門司港・下關
+      { area: '門司港・下關', day: 'Day 4 (三)', mealKind: '正餐', priority: '當地推薦', name: 'Fruits factory KUJILA (Bear Fruits)', type: '蛋奶素可', booking: '', dayNote: '11:30 開門，下關唐戶市場旁（先搭船到下關的正餐午餐首選）', price: '¥1–1,000', note: '提供蛋奶素可食的手工披薩正餐與新鮮水果甜點。', address: '山口縣下關市唐戶町 4-1 カラトピア 1F' },
+      { area: '門司港・下關', day: 'Day 4 (三)', mealKind: '正餐', priority: '當地推薦', name: 'Mojikoi 門司港燒咖哩', type: '蛋奶素可', booking: '', dayNote: '11:00 開門，位於海峽廣場西館 1F（走隧道回門司港後正餐）', price: '¥2,000–3,000', note: '提供門司港名物「素食蔬菜燒咖哩」（含起司蛋奶）。', address: '北九州市門司區港町 5-1 海峽廣場西館 1F' },
+      { area: '門司港・下關', day: 'Day 4 (三)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'Indian Masala Curry 門司港', type: '全素可', booking: '', dayNote: '10:00 開門，位於海峽廣場東館 1F（純素者正餐安全首選）', price: '¥1,000–2,000', note: '評分 4.9，提供純素印度蔬菜咖哩與烤餅。', address: '北九州市門司區港町 4-1 海峽廣場東館 1F' },
+      { area: '門司港・下關', day: 'Day 4 (三)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'スパイシーカレー SEWA', type: '全素可', booking: '', dayNote: '11:00 開門，位於門司區東新町', price: '¥1,000–2,000', note: '提供鷹嘴豆與時蔬純素印度咖哩正餐。', address: '北九州市門司區東新町 2-10-4' },
+      { area: '門司港・下關', day: 'Day 4 (三)', mealKind: '點心／茶屋', priority: '當地推薦', name: 'komeko88 米貝果專賣', type: '全素可', booking: '', dayNote: '🍪 貝果點心（非正餐）！11:00 開門，下關唐戶區域步行可達', price: '¥1–1,000', note: '下關國產米粉製作無麩質健康貝果小店，適合外帶當路上點心。', address: '山口縣下關市南部町 2-6' },
 
-      { area: '柳川・太宰府', day: 'Day 5 (四)', name: 'Django Cafe 柳川', type: '蛋奶素可', booking: '需提前預約', dayNote: '⚠️ Day 5 預定午餐（11:30 開門），建議線上預約並備註蛋奶素（1位純素）', price: '¥2,000–3,000', note: '鄰近西鐵柳川站，老闆可依需求客製蔬食創意料理。', address: '福岡縣柳川市三橋町高畑 104-1 201号' },
-      { area: '柳川・太宰府', day: 'Day 5 (四)', name: 'SHIVA SHAKTI 柳川', type: '全素可', booking: '', dayNote: '11:00 開門，可作為柳川午餐免預約備案', price: '¥1,000–2,000', note: '評分 4.8，提供多款全素印度蔬菜咖哩。', address: '福岡縣柳川市三橋町藤吉 525-18' },
-      { area: '柳川・太宰府', day: 'Day 5 (四)', name: 'GROTTO グロット', type: '蛋奶素可', booking: '建議預約', dayNote: '⚠️ 多為晚間營業（至 23:00），若排午餐務必先確認', price: '¥1,000–3,000', note: '柳川小酒館咖啡廳，老闆親切可協助客製素食餐點。', address: '福岡縣柳川市鬼童町 1' },
-      { area: '柳川・太宰府', day: 'Day 5 (四)', name: '太宰府梅ヶ枝餅 かのや', type: '甜點茶飲', booking: '', dayNote: '09:00 起全天營業，太宰府表參道散步必吃', price: '¥1–1,000', note: '表參道人氣現烤梅枝餅（外皮糯米、內餡紅豆，純素可食），內用附免費熱茶。', address: '福岡縣太宰府市宰府 4-6-17' },
+      // 柳川・太宰府
+      { area: '柳川・太宰府', day: 'Day 5 (四)', mealKind: '正餐', priority: '當地推薦', name: 'Django Cafe 柳川', type: '蛋奶素可', booking: '需提前預約', dayNote: '⚠️ Day 5 預定正餐午餐（11:30 開門），建議線上預約並備註蛋奶素（1位純素）', price: '¥2,000–3,000', note: '鄰近西鐵柳川站，老闆可依需求客製蔬食創意正餐。', address: '福岡縣柳川市三橋町高畑 104-1 201号' },
+      { area: '柳川・太宰府', day: 'Day 5 (四)', mealKind: '正餐', priority: '當地推薦', name: 'GROTTO グロット', type: '蛋奶素可', booking: '建議預約', dayNote: '⚠️ 多為晚間營業（至 23:00），若排午餐務必先確認', price: '¥1,000–3,000', note: '柳川小酒館咖啡廳，老闆親切可協助客製素食餐點。', address: '福岡縣柳川市鬼童町 1' },
+      { area: '柳川・太宰府', day: 'Day 5 (四)', mealKind: '正餐', priority: '備案（印度／連鎖）', name: 'SHIVA SHAKTI 柳川', type: '全素可', booking: '', dayNote: '11:00 開門，柳川午餐免預約正餐備案', price: '¥1,000–2,000', note: '評分 4.8，提供多款全素印度蔬菜咖哩與烤餅。', address: '福岡縣柳川市三橋町藤吉 525-18' },
+      { area: '柳川・太宰府', day: 'Day 5 (四)', mealKind: '點心／茶屋', priority: '當地推薦', name: '太宰府梅ヶ枝餅 かのや', type: '甜點茶飲', booking: '', dayNote: '🍪 午後點心（非正餐）！09:00 起全天營業，太宰府表參道散步必吃', price: '¥1–1,000', note: '表參道人氣現烤梅枝餅（外皮糯米、內餡紅豆，純素可食），內用附免費熱茶。', address: '福岡縣太宰府市宰府 4-6-17' },
 
-      { area: '福岡市區', day: 'Day 3 (二) 已訂位', name: 'Vegan Ramen YADOKARI', type: '全素可', booking: '已訂位 12/8 18:30', booked: true, dayNote: '✅ 弟弟已訂好 12/8 (週二) 18:30！注意該店週三公休', price: '¥1,000–2,000', note: '評分 5.0 滿分（逾千則評論），100% 純素濃郁拉麵。', address: '福岡市中央區平尾 3-22-3 2F' },
-      { area: '福岡市區', day: 'Day 4 (三)', name: 'BUGORO ALL VEGAN', type: '全素可', booking: '建議預約', dayNote: '⚠️ 晚餐 18:00 開門，可作為 Day 4 週三晚上 19:00 晚餐首選', price: '¥2,000–3,000', note: '評分 4.9，博多濃郁純素拉麵與擔擔麵，有機檸檬蛋糕必點。', address: '福岡市博多區住吉 4-27-15' },
-      { area: '福岡市區', day: 'Day 4–5 (三四)', name: 'ほく菜 Hokusai 春吉本店', type: '全素可', booking: '建議預約', dayNote: '距蒙特利飯店步行約 7 分鐘，晚餐營業至 23:00（Day 4 晚餐備案）', price: '¥2,000–3,000', note: '備有兩頁英文純素菜單，全素與蛋奶素同行聚餐首選（每人低消一杯飲料）。', address: '福岡市中央區春吉 2-18-12' },
-      { area: '福岡市區', day: 'Day 5 (四)', name: 'Rota Cafe Fukuoka', type: '全素可', booking: '建議預約', dayNote: '⚠️ Day 5 預定晚餐，出發前請核對週四晚間營業截止時間', price: '¥1,000–2,000', note: '100% 純素植物性定食盤餐與無麩質甜點。', address: '福岡市中央區平尾 1-3-25 1F' },
-      { area: '福岡市區', day: 'Day 5–6 (四五)', name: 'Sonu Sonu 天神', type: '全素可', booking: '', dayNote: '11:00 開門，天神逛街順路（可作 Day 5 晚餐備案）', price: '¥1,000–2,000', note: '天神區純素咖啡廳，提供塔可飯、豆腐排漢堡與巴西莓果碗。', address: '福岡市中央區天神 3-6-29 1F' },
-      { area: '福岡市區', day: 'Day 6 (五)', name: '味美 Mimi 大阪燒', type: '蛋奶素可', booking: '建議預約', dayNote: '10:30 開門，鄰近大濠公園（Day 6 預定午餐）', price: '¥1,000–2,000', note: '點餐請告知不要肉與海鮮（肉・魚介類抜き），純素者可請店家不加蛋。', address: '福岡市中央區草香江 1-9-12' },
-      { area: '福岡市區', day: 'Day 6 (五)', name: '大濠テラス (Ohori Terrace)', type: '甜點茶飲', booking: '', dayNote: '09:00 開門，大濠公園晨間散步後直接入座', price: '¥1–1,000', note: '湖畔窗景茶屋，推薦八女抹茶拿鐵與最中餅（蛋奶素）。', address: '福岡市中央區大濠公園 2-1-9' },
-      { area: '福岡市區', day: 'Day 6 (五)', name: '&LOCALS 大濠公園店', type: '蛋奶素可', booking: '', dayNote: '09:00 開門，位於大濠公園內', price: '¥1,000–2,000', note: '八女茶與豆皮壽司（純素可）、現做高湯玉子燒輕食（蛋奶素）。', address: '福岡市中央區大濠公園 1-1-9' },
-      { area: '福岡市區', day: 'Day 5–6 (四五)', name: 'Chabuya Curry 天神店', type: '全素可', booking: '', dayNote: '11:00 開門，天神 Solaria Stage 2F 交通超方便', price: '¥1,000–2,000', note: '全植物性無動物成分日式香料咖哩，適合天神採購空檔。', address: '福岡市中央區天神 2-11-3 2F' },
-      { area: '福岡市區', day: 'Day 3–6', name: 'Evah Dining 博多いっぴん通り店', type: '全素可', booking: '', dayNote: '07:00 即營業，搭新幹線或去機場前外帶最方便', price: '¥1–1,000', note: '博多車站 1F 通道，無蛋奶純素便當與飯糰外帶首選。', address: '福岡市博多區博多駅中央街 1-1 1F' }
+      // 福岡市區
+      { area: '福岡市區', day: 'Day 3 (二) 已訂位', mealKind: '正餐', priority: '當地推薦', name: 'Vegan Ramen YADOKARI', type: '全素可', booking: '已訂位 12/8 18:30', booked: true, dayNote: '✅ 弟弟已訂好 12/8 (週二) 18:30 正餐！注意該店週三公休', price: '¥1,000–2,000', note: '評分 5.0 滿分（逾千則評論），100% 純素濃郁拉麵。', address: '福岡市中央區平尾 3-22-3 2F' },
+      { area: '福岡市區', day: 'Day 4 (三)', mealKind: '正餐', priority: '當地推薦', name: 'BUGORO ALL VEGAN', type: '全素可', booking: '建議預約', dayNote: '⚠️ 晚餐 18:00 開門，可作為 Day 4 週三晚上 19:00 正餐首選', price: '¥2,000–3,000', note: '評分 4.9，博多濃郁純素拉麵與擔擔麵，有機檸檬蛋糕必點。', address: '福岡市博多區住吉 4-27-15' },
+      { area: '福岡市區', day: 'Day 4–5 (三四)', mealKind: '正餐', priority: '當地推薦', name: 'ほく菜 Hokusai 春吉本店', type: '全素可', booking: '建議預約', dayNote: '距蒙特利飯店步行約 7 分鐘，晚餐營業至 23:00（Day 4 正餐備案）', price: '¥2,000–3,000', note: '備有兩頁英文純素菜單，全素與蛋奶素同行聚餐首選（每人低消一杯飲料）。', address: '福岡市中央區春吉 2-18-12' },
+      { area: '福岡市區', day: 'Day 5 (四)', mealKind: '正餐', priority: '當地推薦', name: 'Rota Cafe Fukuoka', type: '全素可', booking: '建議預約', dayNote: '⚠️ Day 5 預定正餐晚餐，出發前請核對週四晚間營業截止時間', price: '¥1,000–2,000', note: '100% 純素植物性定食盤餐與無麩質甜點，份量充足。', address: '福岡市中央區平尾 1-3-25 1F' },
+      { area: '福岡市區', day: 'Day 5–6 (四五)', mealKind: '正餐', priority: '當地推薦', name: 'Sonu Sonu 天神', type: '全素可', booking: '', dayNote: '11:00 開門，天神逛街順路（可作 Day 5 晚餐或 Day 6 午餐正餐）', price: '¥1,000–2,000', note: '天神區純素餐廳，提供塔可飯、豆腐排漢堡與巴西莓果碗。', address: '福岡市中央區天神 3-6-29 1F' },
+      { area: '福岡市區', day: 'Day 6 (五)', mealKind: '正餐', priority: '當地推薦', name: '味美 Mimi 大阪燒', type: '蛋奶素可', booking: '建議預約', dayNote: '10:30 開門，鄰近大濠公園（Day 6 預定正餐午餐）', price: '¥1,000–2,000', note: '點餐請告知不要肉與海鮮（肉・魚介類抜き），純素者可請店家不加蛋。', address: '福岡市中央區草香江 1-9-12' },
+      { area: '福岡市區', day: 'Day 6 (五)', mealKind: '正餐', priority: '當地推薦', name: 'べじさら食堂 (Vegesarah)', type: '全素可', booking: '', dayNote: '12:00 開門，位於大濠公園與天神之間的赤坂區', price: '¥1,000–2,000', note: '九州有機蔬菜自然派定食正餐。', address: '福岡市中央區赤坂 3-1-2' },
+      { area: '福岡市區', day: 'Day 5–6 (四五)', mealKind: '正餐', priority: '當地推薦', name: 'Plant-based cafe NICE', type: '全素可', booking: '', dayNote: '11:30 開門，警固區純素正餐餐廳', price: '¥1,000–2,000', note: '評分 4.8，提供純素義大利麵與植物性定食盤餐。', address: '福岡市中央區警固 3-13-35 1F' },
+      { area: '福岡市區', day: 'Day 5–6 (四五)', mealKind: '正餐', priority: '當地推薦', name: 'Chabuya Curry 天神店', type: '全素可', booking: '', dayNote: '11:00 開門，天神 Solaria Stage 2F 交通超方便', price: '¥1,000–2,000', note: '全植物性無動物成分日式香料咖哩正餐，適合天神採購空檔。', address: '福岡市中央區天神 2-11-3 2F' },
+      { area: '福岡市區', day: 'Day 3–6', mealKind: '正餐', priority: '當地推薦', name: 'Evah Dining 博多いっぴん通り店', type: '全素可', booking: '', dayNote: '07:00 即營業，搭新幹線或去機場前外帶便當首選', price: '¥1–1,000', note: '博多車站 1F 通道，無蛋奶純素便當與飯糰外帶專賣。', address: '福岡市博多區博多駅中央街 1-1 1F' },
+      { area: '福岡市區', day: 'Day 6 (五)', mealKind: '點心／茶屋', priority: '當地推薦', name: '大濠テラス (Ohori Terrace)', type: '甜點茶飲', booking: '', dayNote: '🍪 早茶點心（非正餐）！09:00 開門，大濠公園晨間散步後喝茶歇腳', price: '¥1–1,000', note: '湖畔窗景茶屋，推薦八女抹茶拿鐵與最中餅（蛋奶素甜點）。', address: '福岡市中央區大濠公園 2-1-9' },
+      { area: '福岡市區', day: 'Day 6 (五)', mealKind: '點心／茶屋', priority: '當地推薦', name: '&LOCALS 大濠公園店', type: '甜點茶飲', booking: '', dayNote: '🍪 輕食茶屋（份量偏輕，建議當早茶點心）！09:00 開門，位於大濠公園內', price: '¥1,000–2,000', note: '八女茶與豆皮壽司（純素可）、現做高湯玉子燒（蛋奶素）。', address: '福岡市中央區大濠公園 1-1-9' }
     ];
 
     const SHOPPING_DATA = [
@@ -553,7 +787,7 @@
         hours: '10:00 – 20:00｜福岡市中央區天神 2-5-35（可辦理退稅）',
         brand: 'SHIRO 福岡岩田屋本店',
         items: 'Savon（皂香）或 White Tea（白茶）衣物柔軟精、高嶺土洗手露（Clay Hand Soap）',
-        note: '走進岩田屋「本館」1 樓化妝品區即可看到 SHIRO 獨立專櫃。不買香水，改買日常居家清潔香氛！洗手露含細微高嶺土磨砂粒，洗後雙手留有清爽自然香氣。'
+        note: '走進岩田屋「本館」1 樓化妝品區即可看到 SHIRO 獨立專櫃。洗手露含細微高嶺土磨砂粒，洗後雙手留有清爽自然香氣。'
       },
       {
         id: 'shop_aroma',
@@ -562,7 +796,7 @@
         hours: '平日 11:00–20:00／六日 10:00–20:00｜福岡市中央區天神 2-2-43',
         brand: '@aroma（アットアロマ）福岡店',
         items: '無火擴香石／隨身香氛擴香片 — Clean Air 系列（C02 尤加利薄荷 或 C10 柑橘草本）',
-        note: '位於天神西鐵福岡站旁的 SOLARIA PLAZA 地下一樓（B1F）直營門市，櫃位設有試聞體驗區，掛在衣櫃裡就是道地的日本高級飯店氣息。'
+        note: '位於天神西鐵福岡站旁的 SOLARIA PLAZA 地下一樓（B1F）直營門市，櫃位設有試聞體驗區。'
       },
       {
         id: 'shop_ocean',
@@ -571,7 +805,7 @@
         hours: '10:00 – 20:00｜福岡市中央區天神 4-3-8（滿 ¥5,000 可退稅）',
         brand: 'OCEAN TRICO 造型髮蠟',
         items: 'OCEAN TRICO 造型髮蠟（原宿頂級沙龍 OCEAN TOKYO 研發）',
-        note: '請直接搭手扶梯上「mina 天神」4 樓的「天神 Loft」，在美妝美髮造型貨架區即可找到（支援免稅）。支撐力強卻能抓出輕盈空氣感、不會結塊死硬且極好清洗。'
+        note: '請直接搭手扶梯上「mina 天神」4 樓的「天神 Loft」，在美妝美髮造型貨架區即可找到（支援免稅）。'
       },
       {
         id: 'shop_nhomme',
@@ -580,7 +814,7 @@
         hours: '10:00 – 20:00｜與 OCEAN TRICO 同樓層可合併結帳退稅',
         brand: 'N. (エヌドット) Homme 造型系列（Napla 出品）',
         items: 'N. Homme Shea Cream（乳木果造型乳）或 Gel Balm（凝膠髮蠟）',
-        note: '同樣在「mina 天神 4F 天神 Loft」的沙龍級美髮品牌貨架區尋找「N.」專櫃，可與 OCEAN TRICO 一起合併滿額辦理退稅，無需多跑一間店。'
+        note: '同樣在「mina 天神 4F 天神 Loft」的沙龍級美髮品牌貨架區尋找「N.」專櫃，可與 OCEAN TRICO 合併滿額退稅。'
       },
       {
         id: 'shop_drugstore',
@@ -589,7 +823,40 @@
         hours: '各店營業時間依地圖標示為準',
         brand: '藥妝、抹茶粉與季節水果',
         items: '合利他命、眼藥水、蒸氣眼罩、茶道具左座（ACROS 福岡 B2F）抹茶粉、熊本草莓柑橘',
-        note: '單店未稅滿 ¥5,000 可辦理退稅；液體與膏狀（洗手露、柔軟精、髮蠟）務必放入大行李箱託運。超市與選物店位置可直接點開上方地圖圖層查看。'
+        note: '單店未稅滿 ¥5,000 可辦理退稅；液體與膏狀（洗手露、柔軟精、髮蠟）務必放入大行李箱託運。'
+      }
+    ];
+
+    const CASUAL_SHOPS = [
+      {
+        area: '福岡天神',
+        place: '岩田屋百貨（Iwataya）本館 6F｜和洋食器・作家器物區',
+        what: '樸素藍色手工吹製玻璃（九州各地玻璃工房無雕花微波紋藍調玻璃杯）、黝黑東方茶壺（鐵釉黑陶／炭化燒黑泥急須壺，具岩石肌理或金屬光澤）。'
+      },
+      {
+        area: '福岡天神',
+        place: 'ONE FUKUOKA BLDG. 2F｜MoMA Design Store 福岡',
+        what: '超現實幽默感家飾（人臉五官花器、不規則流線托盤、趣味桌面擺件），位於天神大十字路口新地標內。'
+      },
+      {
+        area: '福岡天神',
+        place: 'VIORO 6F｜LT LOTTO AND TRES',
+        what: '開放式大型設計選物賣場，販售北歐與日本設計師奇趣陶瓷花器、手繪插畫感馬克杯與不規則托盤。'
+      },
+      {
+        area: '福岡博多車站',
+        place: '博多阪急 7F 食器工藝樓層 ＆ AMU PLAZA 6F–8F',
+        what: '博多阪急 7F 有琉球／九州手工吹製玻璃、常滑燒／萬古燒素面黑泥茶壺、波佐見燒（aiyu 浮雕杯盤）與九谷燒奇趣小盤；AMU PLAZA 6–8F（Loft / Hands / Francfranc）有造型小陶碟與居家小物。'
+      },
+      {
+        area: '福岡大濠公園',
+        place: '福岡市美術館 Museum Shop（週一休館，09:30–17:30）',
+        what: '免門票可直接進入逛街，販售草間彌生點點南瓜小雕塑、達利／米羅超現實藝術周邊，以及福岡陶藝家鹿兒島睦（Makoto Kagoshima）手繪動物花卉小物。'
+      },
+      {
+        area: '熊本市區',
+        place: '鶴屋百貨（Tsuruya）本館 6F｜家居工藝樓層',
+        what: '鹿兒島與南九州職人手工吹製玻璃器皿，以及熊本在地窯場（小代燒、天草陶磁）燒製的樸實黑釉／鐵釉茶壺。'
       }
     ];
 
@@ -658,12 +925,15 @@
       { id: 'chk_hotels', category: '票券憑證', title: '飯店與機票確認單（華航 CI198 / 虎航 IT271）', desc: '備妥熊本 Dormy Inn（12/6–12/8）與福岡蒙特利酒店（12/8–12/11）訂房單。' },
       { id: 'chk_cards', category: '金融與網路', title: '海外刷卡開通（Visa 感應卡 / Apple Pay）＆日幣現鈔', desc: '熊本市電支援感應式信用卡上下車刷卡；隨身備妥適量日幣現金（含機場巴士 ¥1,400/人）。' },
       { id: 'chk_clothes', category: '冬季保暖', title: '洋蔥式保暖穿搭＆阿蘇防風裝備', desc: '阿蘇草千里山區約 0–6°C 且風強，必備羽絨外套、圍巾、毛帽與好走的防滑鞋。' },
+      { id: 'chk_asosnack', category: '飲食與補給', title: '12/6 晚間採買隔天上阿蘇山的隨身午餐點心', desc: '阿蘇草千里山上無純素正餐，務必在熊本市區買好飯糰、麵包、堅果與熱飲帶上山。' },
       { id: 'chk_vegan', category: '素食準備', title: '日文素食溝通卡（已內建於上方「日文素食溝通」分頁）', desc: '內含禁止飲食圖示與日文語音朗讀按鈕，點餐或私訊訂位時可直接使用。' }
     ];
 
     let activeTab = 'itinerary';
     let selectedDay = 1;
+    let showItineraryMap = true;
     let diningAreaFilter = 'ALL';
+    let diningMealKindFilter = 'ALL';
     let diningTypeFilter = 'ALL';
     let diningBookingOnly = false;
     let copiedId = '';
@@ -743,19 +1013,28 @@
       renderApp();
     }
 
-    function renderMyMapCard(title, desc) {
+    function renderMyMapCard(title, desc, collapsible = false) {
       return `
         <div class="card-beige">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
             <div>
               <strong>${title}</strong>
               <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">${desc}</p>
             </div>
-            <a class="btn-link" style="margin-top:0;" href="${MY_MAP_VIEW_URL}" target="_blank">在 Google 地圖 App 開啟 ↗</a>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${collapsible ? `
+                <button class="btn-link btn-outline" style="margin-top:0;" onclick="showItineraryMap=!showItineraryMap; renderApp();">
+                  ${showItineraryMap ? '▲ 收合地圖' : '▼ 展開互動地圖'}
+                </button>
+              ` : ''}
+              <a class="btn-link" style="margin-top:0;" href="${MY_MAP_VIEW_URL}" target="_blank">在 Google 地圖 App 開啟 ↗</a>
+            </div>
           </div>
-          <div class="map-container">
-            <iframe src="${MY_MAP_EMBED_URL}" allowfullscreen loading="lazy"></iframe>
-          </div>
+          ${(!collapsible || showItineraryMap) ? `
+            <div class="map-container">
+              <iframe src="${MY_MAP_EMBED_URL}" allowfullscreen loading="lazy"></iframe>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -766,13 +1045,47 @@
       `).join('');
     }
 
+    function renderMealSuggestions(ev) {
+      if (!ev.meals || ev.meals.length === 0) return '';
+      return `
+        <div class="meal-box">
+          <div class="meal-box-title">
+            <span>${ev.mealHeader || '當日步行可達正餐推薦（點擊直接開啟 Google 地圖）'}</span>
+          </div>
+          <ul class="meal-list">
+            ${ev.meals.map((m, idx) => {
+              let tagClass = 'tag-main';
+              if (m.tagType === 'lacto') tagClass = 'tag-lacto';
+              else if (m.tagType === 'booked') tagClass = 'tag-booked';
+              else if (m.tagType === 'book') tagClass = 'tag-book';
+              else if (m.tagType === 'fallback') tagClass = 'tag-fallback';
+
+              return `
+                <li class="meal-list-item">
+                  <div class="meal-info">
+                    <div class="meal-name-row">
+                      <span class="meal-name">${idx + 1}. ${m.name}</span>
+                      <span class="tag-mini ${tagClass}">${m.tag}</span>
+                    </div>
+                    <div class="meal-meta">${m.info}</div>
+                  </div>
+                  <a class="gmap-mini-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.query)}" target="_blank">📍 Google 地圖</a>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
     function renderItinerary() {
       const dayObj = ITINERARY_DATA.find(d => d.day === selectedDay) || ITINERARY_DATA[0];
       return `
-        <div class="card-beige">
-          <strong>12/06–12/11 熊本・福岡雙城出行重點</strong>
-          <p class="subtitle" style="margin-bottom:0; margin-top:4px;">去程 12/06 華航 CI198（09:10 高雄➔熊本）｜回程 12/11 虎航 IT271（19:55 福岡➔高雄）。全程採大眾運輸。</p>
-        </div>
+        ${renderMyMapCard(
+          '🗺️ 九州雙城多圖層互動地圖（餐廳・咖啡・商店・超市）',
+          '點擊地圖左上角圖示可切換圖層，一邊對照每日行程一邊查看距離最近的餐廳與超市。',
+          true
+        )}
 
         <h1>每日行程</h1>
         <p class="subtitle">12/06–12/11・日本當地時間 (UTC+9)</p>
@@ -790,15 +1103,17 @@
           <p class="subtitle" style="margin-bottom:0;">${dayObj.subtitle}</p>
         </div>
 
+        ${dayObj.dangerAlert ? `<div class="danger-box">${dayObj.dangerAlert}</div>` : ''}
         ${dayObj.alert ? `<div class="alert-box"><strong>提醒：</strong>${dayObj.alert}</div>` : ''}
 
         <div class="card">
           ${dayObj.events.map(ev => `
             <div class="timeline-row">
               <div class="time-col">${ev.time}</div>
-              <div>
+              <div style="flex:1;">
                 <strong>${ev.title}</strong>
                 <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">${ev.desc}</p>
+                ${renderMealSuggestions(ev)}
               </div>
             </div>
           `).join('')}
@@ -836,29 +1151,36 @@
 
     function renderDining() {
       const areas = ['ALL', '熊本市區', '阿蘇區域', '門司港・下關', '柳川・太宰府', '福岡市區'];
+      const mealKinds = ['ALL', '正餐', '點心／茶屋'];
       const types = ['ALL', '全素可', '蛋奶素可', '甜點茶飲'];
       const filtered = DINING_DATA.filter(item =>
         (diningAreaFilter === 'ALL' || item.area === diningAreaFilter) &&
+        (diningMealKindFilter === 'ALL' || item.mealKind === diningMealKindFilter) &&
         (diningTypeFilter === 'ALL' || item.type === diningTypeFilter) &&
         (!diningBookingOnly || item.booking !== '')
       );
 
       return `
-        <h1>熊本・福岡素食餐飲與多圖層位置圖</h1>
-        <p class="subtitle">點擊地圖左上角圖層按鈕，可切換顯示「餐廳、咖啡廳、商店、超市」與各景點距離；下方卡片標註預約與公休提醒。</p>
+        <h1>熊本・福岡素食餐飲總表與多圖層位置圖</h1>
+        <p class="subtitle">已嚴格區分「🍽️ 正餐（可吃飽）」與「🍪 點心／茶屋（僅輕食甜品）」，並以當地素食餐廳為優先排序。</p>
 
         ${renderMyMapCard(
           '🗺️ 九州雙城多圖層互動地圖（餐廳・咖啡・商店・超市）',
-          '點擊地圖左上角圖示可勾選／隱藏不同圖層，快速比對距離最近景點或飯店的店家。'
+          '點擊地圖左上角圖示可勾選／隱藏不同圖層，快速比對距離最近景點或飯店的店家。',
+          false
         )}
 
         <div class="card-beige">
           <div class="filter-bar">
-            <strong style="font-size:12px;">區域：</strong>
-            ${areas.map(a => `<button class="filter-btn ${diningAreaFilter === a ? 'active' : ''}" onclick="diningAreaFilter='${a}'; renderApp();">${a === 'ALL' ? '全部' : a}</button>`).join('')}
+            <strong style="font-size:12px;">餐食性質：</strong>
+            ${mealKinds.map(m => `<button class="filter-btn ${diningMealKindFilter === m ? 'active' : ''}" onclick="diningMealKindFilter='${m}'; renderApp();">${m === 'ALL' ? '全部（正餐＋點心）' : (m === '正餐' ? '🍽️ 只看正餐（可吃飽）' : '🍪 只看點心／茶屋')}</button>`).join('')}
           </div>
           <div class="filter-bar">
-            <strong style="font-size:12px;">類型：</strong>
+            <strong style="font-size:12px;">區域：</strong>
+            ${areas.map(a => `<button class="filter-btn ${diningAreaFilter === a ? 'active' : ''}" onclick="diningAreaFilter='${a}'; renderApp();">${a === 'ALL' ? '全部區域' : a}</button>`).join('')}
+          </div>
+          <div class="filter-bar">
+            <strong style="font-size:12px;">素食類型：</strong>
             ${types.map(t => `<button class="filter-btn ${diningTypeFilter === t ? 'active' : ''}" onclick="diningTypeFilter='${t}'; renderApp();">${t === 'ALL' ? '全部' : t}</button>`).join('')}
           </div>
           <div class="filter-bar" style="margin-bottom:0;">
@@ -873,7 +1195,9 @@
           ${filtered.map(r => `
             <div class="card">
               <div class="badge-row">
+                <span class="badge ${r.mealKind === '正餐' ? 'badge-meal' : 'badge-snack'}">${r.mealKind === '正餐' ? '🍽️ 正餐' : '🍪 點心／茶屋'}</span>
                 <span class="badge ${r.type === '全素可' ? 'badge-vegan' : (r.type === '蛋奶素可' ? 'badge-lacto' : '')}">${r.area}（${r.day}）・${r.type}</span>
+                ${r.priority !== '當地推薦' ? `<span class="badge badge-backup">${r.priority}</span>` : ''}
                 ${r.booking ? `<span class="badge ${r.booked ? 'badge-booked' : 'badge-book'}">${r.booked ? '✅ ' : '📅 '}${r.booking}</span>` : ''}
               </div>
               <h2>${r.name}</h2>
@@ -891,12 +1215,13 @@
       const checkedState = getCheckedState();
       const doneCount = SHOPPING_DATA.filter(i => checkedState[i.id]).length;
       return `
-        <h1>採購清單與百貨專櫃樓層指南（已購 ${doneCount}/${SHOPPING_DATA.length}）</h1>
-        <p class="subtitle">已標註各品牌在福岡天神百貨的「確切大樓、樓層與專櫃位置」，點擊項目可打勾記錄。</p>
+        <h1>採購清單與百貨專櫃指南（已購 ${doneCount}/${SHOPPING_DATA.length}）</h1>
+        <p class="subtitle">上方為目標採購項目（可點擊打勾記錄），下方附「隨緣逛街器物與設計選物樓層速查」。</p>
 
         ${renderMyMapCard(
           '🛍️ 商店・超市・咖啡廳位置對照地圖',
-          '從地圖左上角選單勾選商店或超市圖層，即可查看天神、博多與熊本市區採買點。'
+          '從地圖左上角選單勾選商店或超市圖層，即可查看天神、博多與熊本市區採買點。',
+          false
         )}
 
         ${SHOPPING_DATA.map(item => {
@@ -917,6 +1242,23 @@
             </div>
           `;
         }).join('')}
+
+        <div class="section-divider">
+          <h2>🏺 隨緣逛街參考｜器物、工藝玻璃與設計選物樓層速查</h2>
+          <p class="subtitle">路過百貨或美術館時順便看看即可，不設購買壓力：</p>
+
+          <div class="grid-2">
+            ${CASUAL_SHOPS.map(cs => `
+              <div class="card">
+                <div class="badge-row">
+                  <span class="badge">${cs.area}</span>
+                </div>
+                <h3 style="font-size:16px; font-weight:700; color:var(--ink);">${cs.place}</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:6px; line-height:1.6;">${cs.what}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
       `;
     }
 
